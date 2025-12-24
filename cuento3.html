@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Mamá y Papá son Doctores! - Cuentos para Julieta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="story-body">
+    <div class="story-container">
+        <!-- Control de música -->
+        <button id="musicToggle" class="music-toggle" aria-label="Activar/Desactivar música">
+            <span class="music-on">🔊</span>
+            <span class="music-off">🔇</span>
+        </button>
+
+        <!-- Botón volver -->
+        <a href="index.html" class="back-button">← Volver</a>
+
+        <!-- Libro -->
+        <div class="book">
+            <!-- Página 1 - PORTADA -->
+            <div class="page active" data-page="1">
+                <div class="page-left">
+                    <img src="cuento3-01.jpg" alt="Portada del cuento" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">Portada</span>
+                        <h2 style="font-family: var(--font-display); font-size: 2.5rem; color: var(--color-primary); margin-bottom: 20px;">¡Mamá y Papá son Doctores!</h2>
+                        <p style="font-size: 1.3rem;">Una historia sobre superhéroes de la vida real</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 2 - IMAGEN cuento3-02.jpg -->
+            <div class="page" data-page="2">
+                <div class="page-left">
+                    <img src="cuento3-02.jpg" alt="Julieta encuentra estetoscopios" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">02</span>
+                        <p>Julieta estaba jugando en el clóset y se encontró con dos cosas muy raras, pero… <strong>¿Qué es esto?</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 3 - IMAGEN cuento3-03.png -->
+            <div class="page" data-page="3">
+                <div class="page-left">
+                    <img src="cuento3-03.png" alt="Mamá le explica" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">03</span>
+                        <p><strong>"¡Son estetoscopios!"</strong> le dice mamá a Julieta. <strong>"Es algo usamos mamá y papá para estudiar, porque los dos estudiamos medicina."</strong></p>
+                        <p><strong>"WOW, ¿Entonces mamá y papá salvan vidas?"</strong> preguntó Julieta.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 4 - IMAGEN cuento3-04.png -->
+            <div class="page" data-page="4">
+                <div class="page-left">
+                    <img src="cuento3-04.png" alt="Papá leyendo medicina" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">04</span>
+                        <p><strong>"Sí, Julieta, tu papá y yo estudiamos mucho para salvar personas todos los días"</strong> Dice mamá.</p>
+                        <p>Mamá le pregunta a Julieta: <strong>"¿Te acuerdas cuando jugabas con papá mientras él estudiaba?"</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 5 - IMAGEN cuento3-05.png -->
+            <div class="page" data-page="5">
+                <div class="page-left">
+                    <img src="cuento3-05.png" alt="Papá curando juguetes" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">05</span>
+                        <p><strong>"¡Sí!"</strong> dice Julieta, <strong>"Recuerdo que papá curaba a todos mis juguetes… ¡Porque es un gran doctor!"</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 6 - IMAGEN cuento3-06.png -->
+            <div class="page" data-page="6">
+                <div class="page-left">
+                    <img src="cuento3-06.png" alt="Familia en el hospital" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">06</span>
+                        <p><strong>"¡Mamá y papá son unos superhéroes!"</strong> dice Julieta.</p>
+                        <p><strong>"No somos súperhéroes, Julieta, pero sí nos esforzamos por ayudar a todos"</strong> dicen mamá y papá antes de salir de guardia al hospital.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Página 7 - IMAGEN cuento3-07.png -->
+            <div class="page" data-page="7">
+                <div class="page-left">
+                    <img src="cuento3-07.png" alt="Familia feliz" class="page-image">
+                </div>
+                <div class="page-right">
+                    <div class="page-text">
+                        <span class="page-number">07</span>
+                        <p>Al final del día mamá y papá se sentaron con Julieta para hablar de toooodos los pacientes que ayudaron y Julieta se emocionó porque sus padres son</p>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--color-primary); margin-top: 20px;">¡SÚPER-DOCTORES!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navigation">
+            <button id="prevBtn" class="nav-button prev" aria-label="Página anterior">
+                <span class="arrow">←</span>
+                <span class="text">Anterior</span>
+            </button>
+            
+            <div class="page-indicator">
+                <span id="currentPage">1</span> / <span id="totalPages">7</span>
+            </div>
+            
+            <button id="nextBtn" class="nav-button next" aria-label="Página siguiente">
+                <span class="text">Siguiente</span>
+                <span class="arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio para música de fondo (opcional) -->
+    <audio id="backgroundMusic" loop>
+        <!-- Aquí se puede agregar música de fondo -->
+        <!-- <source src="musica-fondo.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

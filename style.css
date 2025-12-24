@@ -1,0 +1,522 @@
+/* ========================================
+   Variables y Reset
+   ======================================== */
+:root {
+    --color-primary: #FF9D5C;
+    --color-secondary: #FFD93D;
+    --color-accent: #6BCB77;
+    --color-text: #4A4A4A;
+    --color-text-light: #7A7A7A;
+    --color-bg: #FFF8E8;
+    --color-bg-card: #FFFFFF;
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    
+    --font-display: 'Fredoka', cursive;
+    --font-body: 'Quicksand', sans-serif;
+    
+    --border-radius: 24px;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #FFF8E8 0%, #FFE5B4 100%);
+    color: var(--color-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ========================================
+   Página Principal
+   ======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-wrapper {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 5rem);
+    color: var(--color-primary);
+    text-shadow: 4px 4px 0 rgba(255, 157, 92, 0.3);
+    margin-bottom: 20px;
+    animation: bounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+.subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+/* ========================================
+   Grid de Cuentos
+   ======================================== */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.story-card {
+    background: var(--color-bg-card);
+    border-radius: var(--border-radius);
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--color-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.story-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.story-card.available {
+    cursor: pointer;
+}
+
+.story-card.available:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(255, 157, 92, 0.3);
+}
+
+.story-card.coming-soon {
+    opacity: 0.6;
+}
+
+.story-number {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 20px;
+    font-family: var(--font-display);
+    box-shadow: 0 8px 20px rgba(255, 157, 92, 0.4);
+}
+
+.story-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    color: var(--color-text);
+    margin-bottom: 15px;
+}
+
+.story-description {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.story-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-accent), #4CAF78);
+    color: white;
+    padding: 18px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: 600;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    box-shadow: 0 6px 20px rgba(107, 203, 119, 0.4);
+}
+
+.story-button:hover:not(.disabled) {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(107, 203, 119, 0.6);
+}
+
+.story-button.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.home-footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--color-text-light);
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   Decoraciones
+   ======================================== */
+.decoration {
+    position: fixed;
+    font-size: 3rem;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star1 {
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.star2 {
+    top: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.star3 {
+    bottom: 15%;
+    left: 10%;
+    animation-delay: 2s;
+}
+
+.star4 {
+    bottom: 25%;
+    right: 5%;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+/* ========================================
+   Página del Cuento - Libro
+   ======================================== */
+.story-body {
+    background: linear-gradient(135deg, #4A4A4A 0%, #2C2C2C 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.story-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+}
+
+/* Control de música */
+.music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+    z-index: 100;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+}
+
+.music-toggle .music-off {
+    display: none;
+}
+
+.music-toggle.muted .music-on {
+    display: none;
+}
+
+.music-toggle.muted .music-off {
+    display: block;
+}
+
+/* Botón volver */
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: white;
+    color: var(--color-text);
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+    z-index: 100;
+}
+
+.back-button:hover {
+    transform: translateX(-5px);
+    background: var(--color-bg);
+}
+
+/* Libro */
+.book {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    margin: 100px auto 40px;
+    max-width: 1200px;
+}
+
+.page {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+    animation: fadeInPage 0.6s ease-out;
+}
+
+.page.active {
+    display: grid;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.page-left {
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border-right: 3px solid #E0E0E0;
+}
+
+.page-image {
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    object-fit: contain;
+}
+
+.page-right {
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.page-text {
+    max-width: 500px;
+}
+
+.page-number {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    font-family: var(--font-display);
+}
+
+.page-text p {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.8;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+.page-text strong {
+    color: var(--color-primary);
+}
+
+/* ========================================
+   Navegación
+   ======================================== */
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.nav-button {
+    background: linear-gradient(135deg, var(--color-accent), #4CAF78);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(107, 203, 119, 0.4);
+    font-family: var(--font-body);
+}
+
+.nav-button:hover:not(:disabled) {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(107, 203, 119, 0.6);
+}
+
+.nav-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.nav-button .arrow {
+    font-size: 1.8rem;
+}
+
+.page-indicator {
+    background: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   Responsive - Tablets y móviles
+   ======================================== */
+@media (max-width: 1024px) {
+    .page {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    
+    .page-left {
+        border-right: none;
+        border-bottom: 3px solid #E0E0E0;
+        padding: 30px;
+    }
+    
+    .page-image {
+        max-height: 400px;
+    }
+    
+    .page-right {
+        padding: 40px 30px;
+    }
+    
+    .navigation {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .nav-button .text {
+        display: none;
+    }
+    
+    .nav-button {
+        width: 80px;
+        height: 80px;
+        padding: 0;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .stories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-text p {
+        font-size: 1.3rem;
+    }
+    
+    .nav-button {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .music-toggle,
+    .back-button {
+        width: 60px;
+        height: 60px;
+        padding: 15px;
+        font-size: 1rem;
+    }
+    
+    .back-button {
+        font-size: 1.5rem;
+    }
+}
